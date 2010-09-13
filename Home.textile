@@ -8,3 +8,4 @@ So you think about keeping backups of your sessions in memcached nodes. If a tom
 h2. How does it work?
 
 Each session is stored in a memcached node. The session id also stores a reference to the memcached node (simply the index of node addresses).
+...tbd...
