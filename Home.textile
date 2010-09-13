@@ -1,1 +1,10 @@
 Welcome to the memcached-session-manager wiki!
+
+h2. Which problem does the memcached-session-manager solve?
+
+Imagine you have a web application with sticky session running on tomcat and want to have some kind of session failover. Then you probably already found the "PersistentManager":http://tomcat.apache.org/tomcat-6.0-doc/config/manager.html and considered it not to be really scalable - the more app server you add to your server farm the more load goes to the database.
+So you think about keeping backups of your sessions in memcached nodes. If a tomcat dies all other tomcats will take over the work of the lazy one and fetch the sessions from the appropriate memcached node and serve this session from thereon.
+
+h2. How does it work?
+
+Each session is stored in a memcached node. The session id also stores a reference to the memcached node (simply the index of node addresses).
