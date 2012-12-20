@@ -22,16 +22,16 @@ This file is used instead of the spymemcached file spymemcached-2.7.3.jar and is
 * Configure your tomcat to use a single memcached node with no prefixes.
 
 An example of context.xml
-``
- <Manager className="de.javakaffee.web.msm.MemcachedBackupSessionManager"
-    memcachedNodes="pool.lkxx3b2.cfg.use1.cache.amazonaws.com:11211"
-    requestUriIgnorePattern=".*\.(ico|png|gif|jpg|css|js)$"
-    transcoderFactoryClass="de.javakaffee.web.msm.serializer.kryo.KryoTranscoderFactory"
-        sessionBackupAsync="true"
-        sticky="true"
-	copyCollectionsForSerialization="false"
-    />
-``
+
+
+``    <Manager className="de.javakaffee.web.msm.MemcachedBackupSessionManager"`` 
+``     memcachedNodes="pool.lkxx3b2.cfg.use1.cache.amazonaws.com:11211"`` 
+``      requestUriIgnorePattern=".*\.(ico|png|gif|jpg|css|js)$"`` 
+``      transcoderFactoryClass="de.javakaffee.web.msm.serializer.kryo.KryoTranscoderFactory"`` 
+``          sessionBackupAsync="true"`` 
+``         sticky="true"`` 
+`` 	copyCollectionsForSerialization="false"`` 
+``      />`` 
 
 This has been tested with Sticky sessions (load balancer sticky) and async backup.
 
