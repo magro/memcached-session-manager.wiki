@@ -39,3 +39,5 @@ It should work with non sticky sessions as well but has not yet been tested
 
 
 You can make sure that the code is detecting the proper nodes by examining the catalina.out file which will show the discovery in process and all the nodes it detects.   Adding or removing nodes is automatically detected.
+
+If you are using Elastic Load Balencer (ELB) you can use either the ELB Cookie stickiness or App Cookie stickiness policy.  If using the App stickiness policy use the cookie JSESSIONID.   Note that this doesnt work with other ways of configuring MSM because those add a suffix to the cookie like "-n1".  Using the ElastiCache pool without a prefix defined for memcachedNodes allows the server to use the cookie JSESSIONID without any suffixes
