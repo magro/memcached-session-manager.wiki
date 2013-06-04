@@ -14,7 +14,7 @@ https://github.com/amazonwebservices/aws-elasticache-cluster-client-memcached-fo
 
 Or use the pre-built JAR file AmazonElastiCacheClusterClient-no-version.jar
 
-This file is used instead of the spymemcached file spymemcached-2.7.3.jar and is placed in the tomcat/lib directory.
+AmazonElastiCacheClusterClient should be used instead of spymemcached (file spymemcached-2.7.3.jar) to properly support Amazon ElastiCache Auto Discovery, and is placed in the tomcat/lib directory.
 
 * Configure your tomcat to use a single memcached node with no prefixes.
 
