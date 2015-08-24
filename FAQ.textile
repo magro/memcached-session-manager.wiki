@@ -1,7 +1,0 @@
-h3. Why is it not implemented as "Store":http://tomcat.apache.org/tomcat-6.0-doc/api/org/apache/catalina/Store.html for tomcats "PersistentManagerBase":http://tomcat.apache.org/tomcat-6.0-doc/api/org/apache/catalina/session/PersistentManagerBase.html?
-
-The "Store":http://tomcat.apache.org/tomcat-6.0-doc/api/org/apache/catalina/Store.html interface defines methods <em>getSize()</em>, <em>keys()</em> and <em>clear()</em> - these cannot be implemented with memcached.
-
-Also "PersistentManagerBase":http://tomcat.apache.org/tomcat-6.0-doc/api/org/apache/catalina/session/PersistentManagerBase.html backups all sessions in batches (<em>processMaxIdleBackups()</em> is called by the background thread after active sessions have been checked for expiration). If each session shall be up to date in the store, all sessions would be sent to memcached again and again.
-
-The memcached-session-manager instead backups a session after the request was finished, so only sessions that were (potentially) modified are sent to memcached.
