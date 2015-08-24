@@ -1,5 +1,3 @@
-
-
 # Introduction
 
 For the most simple integration you just need to have a tomcat (6, 7 or 8) and a memcached installed (or s.th. supporting the memcached protocol).
@@ -9,7 +7,7 @@ The following description shows an example for a setup with sticky sessions, wit
 
 Tomcat-1 (t1) will primarily store it's sessions in memcached-2 (m2) which is running on another machine (m2 is a regular node for t1). Only if m2 is not available, t1 will store it's sessions in memcached-1 (m1, m1 is the failoverNode for t1). With this configuration, sessions won't be lost when machine 1 (serving t1 and m1) crashes. The following really nice ASCII art shows this setup.
 
-```
+```xml
 <t1>   <t2>
   . \ / .
   .  X  .
@@ -46,7 +44,7 @@ If you want to use a custom serialization strategy (e.g. because of [better perf
 
 As msm is available in maven central (under groupId `de.javakaffee.msm`) you can just pull it in using the dependency management of your build system. With maven you can use this dependency definition for the kryo-serializer:
 
-```
+```xml
 <dependency>
     <groupId>de.javakaffee.msm</groupId>
     <artifactId>msm-kryo-serializer</artifactId>
@@ -70,7 +68,7 @@ The following examples show configurations for sticky sessions and non-sticky se
 
 #### Example for sticky sessions + kryo
 The following example shows the configuration of the first tomcat, assuming that it runs on host1, together with memcached "n1". The attribute `failoverNodes="n1"` tells msm to store sessions preferably in memcached "n2" and only store sessions in "n1" (running on the same host/machine) if no other memcached node (here only n2) is available (even if host1 goes down completely, the session is still available in memcached "n2" and could be served by the tomcat on host2). For the second tomcat (on host2) you just need to change the failover node to "n2", so that it prefers the memcached "n1". Everything else should be left unchanged.
-```
+```xml
 <Context>
   ...
   <Manager className="de.javakaffee.web.msm.MemcachedBackupSessionManager"
@@ -85,7 +83,7 @@ The following example shows the configuration of the first tomcat, assuming that
 #### Example for non-sticky sessions + kryo
 The following example shows a configuration for non-sticky sessions. In this case there's no need for `failoverNodes`, as sessions are served by all tomcats round-robin and they're not bound to a single tomcat. For non-sticky sessions the configuration (for both/all tomcats) would look like this:
 
-```
+```xml
 <Context>
   ...
   <Manager className="de.javakaffee.web.msm.MemcachedBackupSessionManager"
@@ -101,7 +99,7 @@ The following example shows a configuration for non-sticky sessions. In this cas
 
 #### Example for non-sticky sessions with couchbase + kryo
 To connect to a membase bucket "bucket1" the configuration would look like this:
-```
+```xml
 <Context>
   ...
   <Manager className="de.javakaffee.web.msm.MemcachedBackupSessionManager"
@@ -120,7 +118,7 @@ To connect to a membase bucket "bucket1" the configuration would look like this:
 
 #### Example for multiple contexts sharing the same session id
 If you are running multiple webapps/contexts sharing the same session id (e.g. by having set `sessionCookiePath="/"` - or `emptySessionPath="true"` in tomcat 6) you must tell memcached session manager to add a prefix to the session id when storing a session in memcached. For this you can use the `storageKeyPrefix` attribute as shown by this example (see also the more detailed attribute description below):
-```
+```xml
 <Context sessionCookiePath="/">
   ...
   <Manager className="de.javakaffee.web.msm.MemcachedBackupSessionManager"
