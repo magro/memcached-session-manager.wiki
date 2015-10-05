@@ -42,6 +42,6 @@ Java serialization is faster than xstream (running with xpp).The advantage of xs
 ### Serialized Content
 Here you find how XStream had serialized the different pages:
 
-  * [session-xstream.xml](http://memcached-session-manager.googlecode.com/svn/wiki/Performance.attach/session-xstream.xml)
-  * [statefull-xstream.xml](http://memcached-session-manager.googlecode.com/svn/wiki/Performance.attach/statefull-xstream.xml)
-  * [listlight-xstream.xml](http://memcached-session-manager.googlecode.com/svn/wiki/Performance.attach/listlight-xstream.xml)
+  * [session-xstream.xml](https://github.com/magro/memcached-session-manager/wiki/Performance.attach/session-xstream.xml)
+  * [statefull-xstream.xml](https://github.com/magro/memcached-session-manager/wiki/Performance.attach/statefull-xstream.xml)
+  * [listlight-xstream.xml](https://github.com/magro/memcached-session-manager/wiki/Performance.attach/listlight-xstream.xml)
