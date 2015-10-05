@@ -73,7 +73,7 @@ The `BackupManager` (according to the docs [not quite as battle tested as the de
 
 memcached-session-manager supports non-sticky sessions (not supported by Delta/BackupManager) and provides session locking to handle concurrent requests served by different tomcats.
 
-DeltaManager/BackupManager use java serialization, memcached-session-manager comes with pluggable serialization strategies and e.g. one implementation that is based on [kryo](http://code.google.com/p/kryo/), one of the [fastest serialization libs](https://github.com/eishay/jvm-serializers/wiki/Staging-Results) as of today (2012).
+DeltaManager/BackupManager use java serialization, memcached-session-manager comes with pluggable serialization strategies and e.g. one implementation that is based on [kryo](https://github.com/EsotericSoftware/kryo), one of the [fastest serialization libs](https://github.com/eishay/jvm-serializers/wiki/Staging-Results) as of today (2012).
 
 ### How are memcached nodes selected for session backup?
 When a new session is created the memcached-session-manager selects the memcached node randomly.

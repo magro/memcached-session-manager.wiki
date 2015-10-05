@@ -56,7 +56,7 @@ As msm is available in maven central (under groupId `de.javakaffee.msm`) you can
 For javolution the artifactId is `msm-javolution-serializer`, for xstream `msm-xstream-serializer` and for flexjson it's `msm-flexjson-serializer`.
 
 If you're not using a dependency management based on maven repositories these are the jars you need for the different serializers:
-  * kryo-serializer: [msm-kryo-serializer](http://repo1.maven.org/maven2/de/javakaffee/msm/msm-kryo-serializer/), [kryo-serializers-0.11](http://repo1.maven.org/maven2/de/javakaffee/kryo-serializers/0.11/) (0.11 is needed, as 0.20+ is for kryo2), [kryo](http://repo1.maven.org/maven2/com/googlecode/kryo/), [minlog](http://repo1.maven.org/maven2/com/googlecode/minlog/), [reflectasm](http://repo1.maven.org/maven2/com/googlecode/reflectasm/), [asm-3.2](http://repo1.maven.org/maven2/asm/asm/3.2/)
+  * kryo-serializer: [msm-kryo-serializer](http://repo1.maven.org/maven2/de/javakaffee/msm/msm-kryo-serializer/), [kryo-serializers-0.34](http://repo1.maven.org/maven2/de/javakaffee/kryo-serializers/0.34/), [kryo-3.x](http://repo1.maven.org/maven2/com/esotericsoftware/kryo/), [minlog](http://repo1.maven.org/maven2/com/esotericsoftware/minlog/), [reflectasm](http://repo1.maven.org/maven2/com/esotericsoftware/reflectasm/), [asm-5.x](http://repo1.maven.org/maven2/org/ow2/asm/asm/)
   * javolution-serializer: [msm-javolution-serializer](http://repo1.maven.org/maven2/de/javakaffee/msm/msm-javolution-serializer/), [javolution-5.4.3.1](http://memcached-session-manager.googlecode.com/svn/maven/javolution/javolution/5.4.3.1/)
   * xstream-serializer: [msm-xstream-serializer](http://repo1.maven.org/maven2/de/javakaffee/msm/msm-xstream-serializer/), [xstream](http://repo1.maven.org/maven2/com/thoughtworks/xstream/xstream/), [xmlpull](http://repo1.maven.org/maven2/xmlpull/xmlpull/), [xpp3\_min](http://repo1.maven.org/maven2/xpp3/xpp3_min/)
   * flexjson-serializer: [msm-flexjson-serializer](http://repo1.maven.org/maven2/de/javakaffee/msm/msm-flexjson-serializer/), [flexjson](http://repo1.maven.org/maven2/net/sf/flexjson/flexjson/)
@@ -211,7 +211,7 @@ _transcoderFactoryClass_ (since 1.1, optional, default _de.javakaffee.web.msm.Ja
 
 > Available `TranscoderFactory` implementations:<br />
     * Java serialization: `de.javakaffee.web.msm.JavaSerializationTranscoderFactory`
-    * [Kryo](http://code.google.com/p/kryo/) based serialization: `de.javakaffee.web.msm.serializer.kryo.KryoTranscoderFactory`
+    * [Kryo](https://github.com/EsotericSoftware/kryo) based serialization: `de.javakaffee.web.msm.serializer.kryo.KryoTranscoderFactory`
     * Javolution based serialization: `de.javakaffee.web.msm.serializer.javolution.JavolutionTranscoderFactory`
     * XStream based serialization: `de.javakaffee.web.msm.serializer.xstream.XStreamTranscoderFactory`
 
@@ -252,17 +252,18 @@ _msm.nodeAvailabilityCacheTTL_ (since 1.7, default _1000_)
 > The TTL for msm NodeAvailabilityCache entries, in millis.
 
 _msm.kryo.bufferSize.initial_ (since 1.1, default _102400_)
-> The initial size in bytes of the kryo object buffer when (de)serializing a session. Is passed as `initialCapacity` when creating a kryo [ObjectBuffer](http://kryo.googlecode.com/svn/api/v1/com/esotericsoftware/kryo/ObjectBuffer.html#ObjectBuffer(com.esotericsoftware.kryo.Kryo,%20int,%20int)).
+> The initial size in bytes of the kryo Output/Input when serializing a session. Is passed as `bufferSize` when creating a kryo [Output](https://github.com/EsotericSoftware/kryo/blob/master/src/com/esotericsoftware/kryo/io/Output.java#L56).
 
 _msm.kryo.bufferSize.max_ (since 1.1, default _2048000_)
-> The maximum size in bytes of the kryo object buffer when (de)serializing a session - the maximum size in bytes that a serialized session can take. Is passed as `maxCapacity` when creating a kryo [ObjectBuffer](http://kryo.googlecode.com/svn/api/v1/com/esotericsoftware/kryo/ObjectBuffer.html#ObjectBuffer(com.esotericsoftware.kryo.Kryo,%20int,%20int)).
+> The maximum size in bytes of the kryo Output when serializing a session - the maximum size in bytes that a serialized session can take. Is passed as `maxBufferSize` when creating a kryo [Output](https://github.com/EsotericSoftware/kryo/blob/master/src/com/esotericsoftware/kryo/io/Output.java#L56).
 
-_msm.kryo.defaultSerializerFactory_ (since 1.8, default _de.javakaffee.web.msm.serializer.kryo.ReferenceFieldSerializerFactory_)
-> The factory to create the Serializer used by Kryo when [Kryo#newDefaultSerializer](http://kryo.googlecode.com/svn/api/v1/com/esotericsoftware/kryo/Kryo.html#newDefaultSerializer(java.lang.Class)) is called. Must implement `de.javakaffee.web.msm.serializer.kryo.KryoDefaultSerializerFactory`.
+_msm.kryo.defaultSerializerFactory_ (since 1.8, default _de.javakaffee.web.msm.serializer.kryo.DefaultFieldSerializerFactory_)
+> The factory to create the Serializer used by Kryo when [Kryo#newDefaultSerializer](https://github.com/EsotericSoftware/kryo/blob/master/src/com/esotericsoftware/kryo/Kryo.java#L379)
+is called. Must implement `de.javakaffee.web.msm.serializer.kryo.KryoDefaultSerializerFactory`.
 
 > Currently available implementations:
-    * `de.javakaffee.web.msm.serializer.kryo.ReferenceFieldSerializerFactory`: Factory to create a [ReferenceFieldSerializer](http://kryo.googlecode.com/svn/api/v1/com/esotericsoftware/kryo/serialize/ReferenceFieldSerializer.html), handling object references and cyclic graphs.
-    * `de.javakaffee.web.msm.serializer.kryo.CompatibleFieldSerializerFactory`: Factory to create a [CompatibleFieldSerializer](http://kryo.googlecode.com/svn/api/v1/com/esotericsoftware/kryo/serialize/CompatibleFieldSerializer.html), with limited support for forward and backward compatibility.
+    * `de.javakaffee.web.msm.serializer.kryo.DefaultFieldSerializerFactory`: Factory to create a [FieldSerializer](https://github.com/EsotericSoftware/kryo/blob/master/src/com/esotericsoftware/kryo/serializers/FieldSerializer.java).
+    * `de.javakaffee.web.msm.serializer.kryo.CompatibleFieldSerializerFactory`: Factory to create a [CompatibleFieldSerializer](https://github.com/EsotericSoftware/kryo/blob/master/src/com/esotericsoftware/kryo/serializers/CompatibleFieldSerializer.java), with limited support for forward and backward compatibility.
 
 # Configure logging
 If you want to enable fine grained / debug logging you can add
