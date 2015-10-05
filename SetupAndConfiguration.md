@@ -1,3 +1,19 @@
+# Contents
+
+* [Introduction](#introduction)
+* [Select serialization strategy](#decide-which-serialization-strategy-to-use)
+* [Configure tomcat](#configure-tomcat)
+ * [Add msm jars to tomcat](#add-memcached-session-manager-jars-to-tomcat)
+ * [Add custom serializers to your webapp (optional)](#add-custom-serializers-to-your-webapp-optional)
+ * [Configure memcached-session-manager as <Context> Manager](#configure-memcached-session-manager-as--context-manager)
+   * [Example for sticky sessions + kryo](#example-for-sticky-sessions--kryo)
+    * [Example for non-sticky sessions + kryo](#example-for-non-sticky-sessions--kryo)
+    * [Example for non-sticky sessions with couchbase + kryo](#example-for-non-sticky-sessions-with-couchbase--kryo)
+    * [Example for multiple contexts sharing the same session id](#example-for-multiple-contexts-sharing-the-same-session-id)
+ * [Overview over memcached-session-manager configuration attributes](#overview-over-memcached-session-manager-configuration-attributes)
+ * [Overview over available system properties (all optional)](#overview-over-available-system-properties-all-optional)
+- [Configure logging](#configure-logging)
+
 # Introduction
 
 For the most simple integration you just need to have a tomcat (6, 7 or 8) and a memcached installed (or s.th. supporting the memcached protocol).
