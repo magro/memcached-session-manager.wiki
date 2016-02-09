@@ -1,3 +1,7 @@
+# Deprecated, continued at [releases](https://github.com/magro/memcached-session-manager/releases)
+
+***
+
 # 1.8.1 to 1.8.2 <font color='grey' size='3'>(2014-06-16)</font>
 
   * [#208](http://code.google.com/p/memcached-session-manager/issues/detail?id=208) Add async support for tomcat8
