@@ -182,10 +182,10 @@ _sticky_ (since 1.4.0, optional, default _true_)
 
 _lockingMode_ (since 1.4.0, optional, for non-sticky sessions only, default _none_)
 > Specifies the locking strategy for non-sticky sessions. Session locking is useful to prevent concurrent modifications and lost updates of the session in the case of parallel requests (tabbed browsing with long requests, ajax etc.). Session locking is done using memcached. Possible values for `lockingMode` are:
-* `none`: sessions are never locked
-* `all`: the session is locked when requested by the app until the end of the request
-* `auto`: readonly requests are detected, for them the session is not locked. For requests that are not classified as "readonly" the session is locked
-* `uriPattern:<regexp>`: the provided [regular expression pattern](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) is compared with the `requestURI` + "?" + `queryString` and the session is locked if they match.
+  * `none`: sessions are never locked
+  * `all`: the session is locked when requested by the app until the end of the request
+  * `auto`: readonly requests are detected, for them the session is not locked. For requests that are not classified as "readonly" the session is locked
+  * `uriPattern:<regexp>`: the provided [regular expression pattern](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) is compared with the `requestURI` + "?" + `queryString` and the session is locked if they match.
 
 _requestUriIgnorePattern_ (optional)
 > This attribute contains a regular expression for request URIs, that shall not trigger a session backup. If static resources like css, javascript, images etc. are delivered by the same tomcat and the same web application context these requests will also pass the memcached-session-manager. However, as these requests should not change anything in a http session, they should also not trigger a session backup. So you should check if any static resources are delivered by tomcat and in this case you should exclude them by using this attribute. The `requestUriIgnorePattern` must follow the java regex [Pattern](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html).
@@ -210,14 +210,14 @@ _storageKeyPrefix_ (since 1.8.0, optional, default _webappVersion_)
 > The `storageKeyPrefix` attribute supports both a static prefix (`static:somePrefix`) and dynamic values (`host`, `context`, `webappVersion`), multiple values can be specified seperated by comma.
 
 > Here are some examples that demonstrate which config would create which storage key (for a session id "foo" with context path "ctxt" and host "hst"):
-    * `static:x` -> `x_foo`
-    * `host` -> `hst_foo`
-    * `host.hash` -> `e93c085e_foo`
-    * `context` -> `ctxt_foo`
-    * `context.hash` -> `45e6345f_foo`
-    * `host,context` -> `hst:ctxt_foo`
-    * `webappVersion` -> `001_foo`
-    * `host.hash,context.hash,webappVersion` -> `e93c085e:45e6345f:001_foo`
+  * `static:x` ⇒ `x_foo`
+  * `host` ⇒ `hst_foo`
+  * `host.hash` ⇒ `e93c085e_foo`
+  * `context` ⇒ `ctxt_foo`
+  * `context.hash` ⇒ `45e6345f_foo`
+  * `host,context` ⇒ `hst:ctxt_foo`
+  * `webappVersion` ⇒ `001_foo`
+  * `host.hash,context.hash,webappVersion` ⇒ `e93c085e:45e6345f:001_foo`
 
 _sessionAttributeFilter_ (since 1.5.0, optional)
 > A regular expression to control which session attributes are serialized to memcached. The regular expression is evaluated with session attribute names. E.g. `sessionAttributeFilter="^(userName|sessionHistory)$"` specifies that only "userName" and "sessionHistory" attributes are stored in memcached. Works independently from the chosen serialization strategy.
@@ -226,10 +226,10 @@ _transcoderFactoryClass_ (since 1.1, optional, default _de.javakaffee.web.msm.Ja
 > The class name of the factory that creates the transcoder to use for serializing/deserializing sessions to/from memcached. The specified class must implement `de.javakaffee.web.msm.TranscoderFactory` and provide a no-args constructor. Other `TranscoderFactory` implementations are available through other packages/jars like _msm-kryo-serializer_, _msm-xstream-serializer_ and _msm-javolution-serializer_ (as describe above), those are listed and compared on SerializationStrategies.
 
 > Available `TranscoderFactory` implementations:<br />
-    * Java serialization: `de.javakaffee.web.msm.JavaSerializationTranscoderFactory`
-    * [Kryo](https://github.com/EsotericSoftware/kryo) based serialization: `de.javakaffee.web.msm.serializer.kryo.KryoTranscoderFactory`
-    * Javolution based serialization: `de.javakaffee.web.msm.serializer.javolution.JavolutionTranscoderFactory`
-    * XStream based serialization: `de.javakaffee.web.msm.serializer.xstream.XStreamTranscoderFactory`
+  * Java serialization: `de.javakaffee.web.msm.JavaSerializationTranscoderFactory`
+  * [Kryo](https://github.com/EsotericSoftware/kryo) based serialization: `de.javakaffee.web.msm.serializer.kryo.KryoTranscoderFactory`
+  * Javolution based serialization: `de.javakaffee.web.msm.serializer.javolution.JavolutionTranscoderFactory`
+  * XStream based serialization: `de.javakaffee.web.msm.serializer.xstream.XStreamTranscoderFactory`
 
 _copyCollectionsForSerialization_ (since 1.1, optional, default _false_)
 > A boolean value that specifies, if iterating over collection elements shall be done on a copy of the collection or on the collection itself. This configuration property must be supported by the serialization strategy specified with _transcoderFactoryClass_. Which strategy supports this feature can be seen in the column _Copy Collections before serialization_ in the list of  [available serialization strategies](SerializationStrategies#Available_serialization_strategies.md). This feature and its motivation is described more deeply at [SerializationStrategies#Concurrent\_modifications\_of\_collections](SerializationStrategies#Concurrent_modifications_of_collections.md).
@@ -240,18 +240,18 @@ _customConverter_ (since 1.2, optional)
 > Custom converter must be supported by the serialization strategy specified with _transcoderFactoryClass_. Requirements regarding the specific custom converter classes depend on the actual serialization strategy, but a common requirement would be that they must provide a default/no-args constructor. For more details have a look at [available serialization strategies](SerializationStrategies#Available_serialization_strategies.md).
 
 > Available converter implementations:<br />
-    * Kryo (converters provided by msm-kryo-serializer jar)
-      * `de.javakaffee.web.msm.serializer.kryo.JodaDateTimeRegistration`: A more efficient serialization of Joda's [DateTime](http://joda-time.sourceforge.net/api-release/index.html?org/joda/time/DateTime.html) with kryo.
-      * `de.javakaffee.web.msm.serializer.kryo.CGLibProxySerializerFactory`: serializes/deserializes CGLIB proxies.
-      * `de.javakaffee.web.msm.serializer.kryo.HibernateCollectionsSerializerFactory`: serializes/deserializes hibernate persistent collections (required if you store collections loaded by hibernate in your session).
-      * `de.javakaffee.web.msm.serializer.kryo.WicketSerializerFactory`: required if you're running a wicket web application.
-      * `de.javakaffee.web.msm.serializer.kryo.FacesLRUMapRegistration`: Needed if kryo serialization shall be used in combination with JSF2/Mojarra (see also [issue #97](http://code.google.com/p/memcached-session-manager/issues/detail?id=97)).
-      * `de.javakaffee.web.msm.serializer.kryo.GrailsFlashScopeRegistration`: Support for grails flash scope (see also [issue #107](http://code.google.com/p/memcached-session-manager/issues/detail?id=107)).
-      * `de.javakaffee.web.msm.serializer.kryo.SpringSecurityUserRegistration`: Support for Spring Security User class (see also [issue #145](http://code.google.com/p/memcached-session-manager/issues/detail?id=145)).
-    * Javolution (converters provided by msm-javolution-serializer jar)
-      * `de.javakaffee.web.msm.serializer.javolution.JodaDateTimeFormat`: A more efficient serialization of Joda's [DateTime](http://joda-time.sourceforge.net/api-release/index.html?org/joda/time/DateTime.html), see also [issue #32](http://code.google.com/p/memcached-session-manager/issues/detail?id=32).
-      * `de.javakaffee.web.msm.serializer.javolution.CGLibProxyFormat` : serializes/deserializes CGLIB proxies, see also [issue #59](http://code.google.com/p/memcached-session-manager/issues/detail?id=59).
-      * `de.javakaffee.web.msm.serializer.javolution.HibernateCollectionsXMLFormat`: serializes/deserializes hibernate persistent collections (required if you store collections loaded by hibernate in your session).
+  * Kryo (converters provided by msm-kryo-serializer jar)
+    * `de.javakaffee.web.msm.serializer.kryo.JodaDateTimeRegistration`: A more efficient serialization of Joda's [DateTime](http://joda-time.sourceforge.net/api-release/index.html?org/joda/time/DateTime.html) with kryo.
+    * `de.javakaffee.web.msm.serializer.kryo.CGLibProxySerializerFactory`: serializes/deserializes CGLIB proxies.
+    * `de.javakaffee.web.msm.serializer.kryo.HibernateCollectionsSerializerFactory`: serializes/deserializes hibernate persistent collections (required if you store collections loaded by hibernate in your session).
+    * `de.javakaffee.web.msm.serializer.kryo.WicketSerializerFactory`: required if you're running a wicket web application.
+    * `de.javakaffee.web.msm.serializer.kryo.FacesLRUMapRegistration`: Needed if kryo serialization shall be used in combination with JSF2/Mojarra (see also [issue #97](http://code.google.com/p/memcached-session-manager/issues/detail?id=97)).
+    * `de.javakaffee.web.msm.serializer.kryo.GrailsFlashScopeRegistration`: Support for grails flash scope (see also [issue #107](http://code.google.com/p/memcached-session-manager/issues/detail?id=107)).
+    * `de.javakaffee.web.msm.serializer.kryo.SpringSecurityUserRegistration`: Support for Spring Security User class (see also [issue #145](http://code.google.com/p/memcached-session-manager/issues/detail?id=145)).
+  * Javolution (converters provided by msm-javolution-serializer jar)
+    * `de.javakaffee.web.msm.serializer.javolution.JodaDateTimeFormat`: A more efficient serialization of Joda's [DateTime](http://joda-time.sourceforge.net/api-release/index.html?org/joda/time/DateTime.html), see also [issue #32](http://code.google.com/p/memcached-session-manager/issues/detail?id=32).
+    * `de.javakaffee.web.msm.serializer.javolution.CGLibProxyFormat` : serializes/deserializes CGLIB proxies, see also [issue #59](http://code.google.com/p/memcached-session-manager/issues/detail?id=59).
+    * `de.javakaffee.web.msm.serializer.javolution.HibernateCollectionsXMLFormat`: serializes/deserializes hibernate persistent collections (required if you store collections loaded by hibernate in your session).
 
 _enableStatistics_ (since 1.2, optional, default _true_)
 > A boolean value that specifies, if statistics shall be gathered. For more info see the [JMXStatistics](JMXStatistics.md) page.
@@ -278,8 +278,8 @@ _msm.kryo.defaultSerializerFactory_ (since 1.8, default _de.javakaffee.web.msm.s
 is called. Must implement `de.javakaffee.web.msm.serializer.kryo.KryoDefaultSerializerFactory`.
 
 > Currently available implementations:
-    * `de.javakaffee.web.msm.serializer.kryo.DefaultFieldSerializerFactory`: Factory to create a [FieldSerializer](https://github.com/EsotericSoftware/kryo/blob/master/src/com/esotericsoftware/kryo/serializers/FieldSerializer.java).
-    * `de.javakaffee.web.msm.serializer.kryo.CompatibleFieldSerializerFactory`: Factory to create a [CompatibleFieldSerializer](https://github.com/EsotericSoftware/kryo/blob/master/src/com/esotericsoftware/kryo/serializers/CompatibleFieldSerializer.java), with limited support for forward and backward compatibility.
+  * `de.javakaffee.web.msm.serializer.kryo.DefaultFieldSerializerFactory`: Factory to create a [FieldSerializer](https://github.com/EsotericSoftware/kryo/blob/master/src/com/esotericsoftware/kryo/serializers/FieldSerializer.java).
+  * `de.javakaffee.web.msm.serializer.kryo.CompatibleFieldSerializerFactory`: Factory to create a [CompatibleFieldSerializer](https://github.com/EsotericSoftware/kryo/blob/master/src/com/esotericsoftware/kryo/serializers/CompatibleFieldSerializer.java), with limited support for forward and backward compatibility.
 
 # Configure logging
 If you want to enable fine grained / debug logging you can add
