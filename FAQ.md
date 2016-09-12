@@ -80,3 +80,6 @@ When a new session is created the memcached-session-manager selects the memcache
 
 ### What's the format of the session id when using the memcached-session-manager?
 The memcached node is encoded in the session id like this: `<sessionId>-<node>[.<jvmRoute>]` (e.g. `602F7397FBE4D9932E59A9D0E52FE178-n1` without a jvm route, with the jvm route `602F7397FBE4D9932E59A9D0E52FE178-n1.tomcat0`)
+
+### I am getting frequent `ViewExpiredException` errors when using a JSF application with MSM
+When using non-sticky sessions with MSM or on node failover or after server restart, `ViewExpiredException`s may occur. This most likely happens because JSF encrypts the view state. When the encryption is not configured, the JSF framework creates a random encryption key. Different nodes will create different encryption keys and this way, sessions are not compatible when shared between different nodes, or when accessed after the restart of a node. How to work around this problem depends on the application server and/or JSF framework. For Tomcat/MyFaces, refer to [Secure Your Application](http://wiki.apache.org/myfaces/Secure_Your_Application) in the MyFaces Wiki.
