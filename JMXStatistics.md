@@ -23,7 +23,7 @@ The following statistics attributes are provided by the memcached-session-manage
 | msmStatBackupInfo  | Count, min, avg and max of the total time in millis for session backup, including serialization and sending data to memcached |
 | msmStatAttributesSerializationInfo |  Count, min, avg and max of the time in millis for session serialization as part of the backup (actually just the time for the serialization of session attributes) |
 | msmStatMemcachedUpdateInfo | Count, min, avg and max of the time in millis for storing data in memcached as part of the backup (excluding serialization, including compression) |
-| msmStatCachedDataSizeInfo | Count, min, avg and max of the size of the data that was sent to memcached (the serialized data after compression) |
+| msmStatCachedDataSizeInfo | Count, min, avg and max of the size of the data that was sent to memcached (the serialized data after compression), in bytes |
 | msmStatSessionsLoadedFromMemcachedInfo | Count, min, avg and max of the time in millis that took loading sessions from memcached (including deserialization) |
 | msmStatSessionDeserializationInfo |  Count, min, avg and max of the time in millis spent for session deserialization when loading a session from memcached |
 | msmStatSessionsDeletedFromMemcachedInfo |  Count, min, avg and max of the time in millis spent for deleting a session because a session expired or it was taken over from another tomcat (tomcat failover) |
