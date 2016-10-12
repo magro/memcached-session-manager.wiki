@@ -9,6 +9,7 @@
    * [Example for sticky sessions + kryo](#example-for-sticky-sessions--kryo)
     * [Example for non-sticky sessions + kryo](#example-for-non-sticky-sessions--kryo)
     * [Example for non-sticky sessions with couchbase + kryo](#example-for-non-sticky-sessions-with-couchbase--kryo)
+    * [Example for non-sticky sessions + kryo + Redis](#example-for-non-sticky-sessions--kryo--redis)
     * [Example for multiple contexts sharing the same session id](#example-for-multiple-contexts-sharing-the-same-session-id)
  * [Overview over memcached-session-manager configuration attributes](#overview-over-memcached-session-manager-configuration-attributes)
  * [Overview over available system properties (all optional)](#overview-over-available-system-properties-all-optional)
@@ -114,6 +115,25 @@ The following example shows a configuration for non-sticky sessions. In this cas
     />
 </Context>
 ```
+
+#### Example for non-sticky sessions + kryo + Redis
+The following example shows a configuration which uses a Redis server at the URL "redis.example.com" for session storage for non-sticky sessions. Here the configuration (for both/all tomcats) would look like this:
+
+```xml
+<Context>
+  ...
+  <Manager className="de.javakaffee.web.msm.MemcachedBackupSessionManager"
+    memcachedNodes="redis://redis.example.com"
+    sticky="false"
+    sessionBackupAsync="false"
+    lockingMode="uriPattern:/path1|/path2"
+    requestUriIgnorePattern=".*\.(ico|png|gif|jpg|css|js)$"
+    transcoderFactoryClass="de.javakaffee.web.msm.serializer.kryo.KryoTranscoderFactory"
+    />
+</Context>
+```
+
+The built-in support for Redis does currently not allow connections to multiple Redis nodes, nor does it support the failoverNodes property. With Redis, automatic failover can be implemented directly in Redis by building a Redis cluster. For example, Amazon ElastiCache for Redis implements a failover mode which constantly replicates all data from the primary node to one or more slaves, then, if the master goes down, promotes another node to be the master and in the process changes the DNS entry of the primary node to point to the new master. MSM supports this mode by automatically reconnecting to the Redis server when the connection goes down, potentially picking up the new DNS settings and therefore connecting to the new master.
 
 #### Example for non-sticky sessions with couchbase + kryo
 To connect to a membase bucket "bucket1" the configuration would look like this:
