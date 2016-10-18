@@ -18,7 +18,7 @@
 # Introduction
 
 For the most simple integration you just need to have a tomcat (6, 7 or 8) and a memcached or Redis installed (or s.th. supporting the memcached protocol).
-In your production environment you probably will have several tomcats and you should also have several memcached nodes available, on different pieces of hardware. Alternatively, you can use a Redis server and Redis' built-in replication. You can use sticky sessions or non-sticky sessions, memcached-session-manager (msm) supports both operation modes.
+In your production environment you probably will have several tomcats and you should also have several memcached nodes available, on different pieces of hardware. Alternatively, you can store session data in Redis instead of memcached. You can use sticky sessions or non-sticky sessions, memcached-session-manager (msm) supports both operation modes.
 
 The following description shows an example for a setup with sticky sessions, with two instances of tomcat and two instances of memcached installed.
 
@@ -133,7 +133,7 @@ The following example shows a configuration which uses a Redis server at the URL
 </Context>
 ```
 
-The built-in support for Redis does currently not allow connections to multiple Redis nodes, nor does it support the failoverNodes property. With Redis, automatic failover can be implemented directly in Redis by building a Redis cluster. For example, Amazon ElastiCache for Redis implements a failover mode which constantly replicates all data from the primary node to one or more slaves, then, if the master goes down, promotes another node to be the master and in the process changes the DNS entry of the primary node to point to the new master. MSM supports this mode by automatically reconnecting to the Redis server when the connection goes down, potentially picking up the new DNS settings and therefore connecting to the new master.
+The built-in support for Redis does currently not allow connections to multiple Redis nodes, nor does it support the failoverNodes property. However, with Redis, automatic failover could be implemented directly in Redis by building a Redis cluster. For example, Amazon ElastiCache for Redis implements a failover mode which constantly replicates all data from the primary node to one or more slaves, then, if the master goes down, promotes another node to be the master and in the process changes the DNS entry of the primary node to point to the new master. MSM supports this mode by automatically reconnecting to the Redis server when the connection goes down, potentially picking up the new DNS settings and therefore connecting to the new master. In the future, support for Redis Sentinel may be added.
 
 #### Example for non-sticky sessions with couchbase + kryo
 To connect to a membase bucket "bucket1" the configuration would look like this:
