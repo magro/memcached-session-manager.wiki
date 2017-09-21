@@ -241,8 +241,6 @@ _storageKeyPrefix_ (since 1.8.0, optional, default _webappVersion_)
   * `webappVersion` ⇒ `001_foo`
   * `host.hash,context.hash,webappVersion` ⇒ `e93c085e:45e6345f:001_foo`
 
-Note: With Tomcat parallel deployment enabled, the `context.hash` is not only based on the context path, but also includes something else, probably the version number.
-
 _sessionAttributeFilter_ (since 1.5.0, optional)
 > A regular expression to control which session attributes are serialized to memcached. The regular expression is evaluated with session attribute names. E.g. `sessionAttributeFilter="^(userName|sessionHistory)$"` specifies that only "userName" and "sessionHistory" attributes are stored in memcached. Works independently from the chosen serialization strategy.
 
