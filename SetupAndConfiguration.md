@@ -43,7 +43,7 @@ The configuration of tomcat requires two things: you need to drop some jars in y
 ## Add memcached-session-manager jars to tomcat
 Independent of the chosen serialization strategy you always need the [memcached-session-manager-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager/) and either [memcached-session-manager-tc6-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc6/) for tomcat6, [memcached-session-manager-tc7-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc7/) for tomcat7 (attention: tomcat 7.0.23+) or  [memcached-session-manager-tc8-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc8/) for tomcat8.
 
-If you're using memcached, you also need the [spymemcached-2.11.1.jar](http://repo1.maven.org/maven2/net/spy/spymemcached/2.11.1/spymemcached-2.11.1.jar).
+If you're using memcached, you also need the [spymemcached-${version}.jar](http://repo1.maven.org/maven2/net/spy/spymemcached/). Tested up to v2.12.3.
 
 If you're using couchbase, you need additionally these jars:
 [couchbase-client-1.4.0.jar](http://central.maven.org/maven2/com/couchbase/client/couchbase-client/1.4.0/couchbase-client-1.4.0.jar)
