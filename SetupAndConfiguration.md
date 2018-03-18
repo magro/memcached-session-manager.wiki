@@ -17,7 +17,7 @@
 
 # Introduction
 
-For the most simple integration you just need to have a tomcat (6, 7 or 8) and a memcached or Redis installed (or s.th. supporting the memcached protocol).
+For the most simple integration you just need to have a tomcat (6, 7, 8 or 9) and a memcached or Redis installed (or s.th. supporting the memcached protocol).
 In your production environment you probably will have several tomcats and you should also have several memcached nodes available, on different pieces of hardware. Alternatively, you can store session data in Redis instead of memcached. You can use sticky sessions or non-sticky sessions, memcached-session-manager (msm) supports both operation modes.
 
 The following description shows an example for a setup with sticky sessions, with two instances of tomcat and two instances of memcached installed.
@@ -41,7 +41,7 @@ There are several session serialization strategies available, as they are descri
 The configuration of tomcat requires two things: you need to drop some jars in your `$CATALINA_HOME/lib/` and `WEB-INF/lib/` directories and you have to configure the memcached session manager in the related `<Context>` element (e.g. in `META-INF/context.xml` inside the application files).
 
 ## Add memcached-session-manager jars to tomcat
-Independent of the chosen serialization strategy you always need the [memcached-session-manager-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager/) and either [memcached-session-manager-tc6-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc6/) for tomcat6, [memcached-session-manager-tc7-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc7/) for tomcat7 (attention: tomcat 7.0.23+) or  [memcached-session-manager-tc8-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc8/) for tomcat8.
+Independent of the chosen serialization strategy you always need the [memcached-session-manager-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager/) and either [memcached-session-manager-tc6-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc6/) for tomcat6, [memcached-session-manager-tc7-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc7/) for tomcat7 (attention: tomcat 7.0.23+), [memcached-session-manager-tc8-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc8/) for tomcat8 or [memcached-session-manager-tc9-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc9/) for tomcat9.
 
 If you're using memcached, you also need the [spymemcached-${version}.jar](http://repo1.maven.org/maven2/net/spy/spymemcached/). Tested up to v2.12.3.
 
