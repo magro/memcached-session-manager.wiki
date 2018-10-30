@@ -20,7 +20,7 @@ Wait. You're using non-sticky sessions? Since version 1.4.0 also non-sticky sess
 ## How does it work?
 _(needs to be updated for non-sticky sessions)_
 
-The memcached session manager installed in a tomcat holds all sessions locally in its jvm, just like the [StandardManager](http://tomcat.apache.org/tomcat-6.0-doc/api/org/apache/catalina/session/StandardManager.html) does it as well (this is the case for sticky sessions - for non-sticky sessions, the session is primarily stored in memcached, and only pulled into the session manager for the time of a request. When the request is finished the session is removed from the session manager to prevent stale session state).
+The memcached session manager installed in a tomcat holds all sessions locally in its own JVM, just like the [StandardManager](http://tomcat.apache.org/tomcat-6.0-doc/api/org/apache/catalina/session/StandardManager.html) does. (This is the case for sticky sessions - for non-sticky sessions, the session is primarily stored in memcached, and only pulled into the session manager for the time of a request. When the request is finished the session is removed from the session manager to prevent stale session state).
 
 Additionally, after a request was finished, the session (only if existing) is sent to a memcached node for backup.
 
@@ -28,7 +28,7 @@ When the next request for this session has to be served, the session is locally 
 
 Now imagine the tomcat dies.
 
-The next request will be routed to another tomcat. This tomcat (in more detail the memcached session manager) is asked for a session he does not know. He will now lookup the session in the memcached node (based on an id that was appended to the sessionId when the session was created). He will fetch the session from memcached and store the session locally in its own jvm - he is responsible for that session from now on. After the tomcat served this request of course he also updates the session in the memcached node. You see **tomcat failover** is handled completely.
+The next request will be routed to another tomcat. This tomcat (in more detail the memcached session manager) is asked for a session he does not know about. He will now lookup the session in the memcached node (based on an id that was appended to the sessionId when the session was created). He will fetch the session from memcached and store the session locally in its own JVM - he is responsible for that session from now on. After the tomcat served this request of course he also updates the session in the memcached node. You see **tomcat failover** is handled completely.
 
 And that was only the first part of the story.
 
