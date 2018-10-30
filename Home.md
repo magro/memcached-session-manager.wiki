@@ -36,7 +36,7 @@ And that was only the first part of the story.
 Also **memcached node failover** is implemented: if a memcached node is not available anymore the session will be moved to anoder node - also the sessionId will be modified and a new JSESSIONID cookie will be sent to the browser. As you are using sticky sessions make sure that the loadbalancer does use only the "plain" sessionId, without the suffix.
 
 ## How does the sessionId look like?
-The memcached session manager knows a list of memcached nodes (e.g. as `n1.localhost:11211 n2.localhost:11212` that he references by the specified id (n1/n2). This id is encoded in the sessionId, so the sessionId might be `602F7397FBE4D9932E59A9D0E52FE178-n1`.
+The memcached session manager knows a list of memcached nodes (e.g. as `n1.localhost:11211 n2.localhost:11212`) that he references by the specified id (n1/n2). This id is encoded in the sessionId, so the sessionId might be `602F7397FBE4D9932E59A9D0E52FE178-n1`.
 
 ## What has been implemented/fixed with the latest releases?
 Here's a complete list of [changes](https://github.com/magro/memcached-session-manager/wiki/Changes).
