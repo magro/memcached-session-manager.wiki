@@ -20,7 +20,7 @@ Wait. You're using non-sticky sessions? Since version 1.4.0 also non-sticky sess
 ## How does it work?
 _(needs to be updated for non-sticky sessions)_
 
-The memcached session manager installed in a tomcat holds all sessions locally in the own jvm, just like the [StandardManager](http://tomcat.apache.org/tomcat-6.0-doc/api/org/apache/catalina/session/StandardManager.html) does it as well (this is the case for sticky sessions - for non-sticky sessions, the session is primarily stored in memcached, and only pulled into the session manager for the time of a request. When the request is finished the session is removed from the session manager to prevent stale session state).
+The memcached session manager installed in a tomcat holds all sessions locally in its jvm, just like the [StandardManager](http://tomcat.apache.org/tomcat-6.0-doc/api/org/apache/catalina/session/StandardManager.html) does it as well (this is the case for sticky sessions - for non-sticky sessions, the session is primarily stored in memcached, and only pulled into the session manager for the time of a request. When the request is finished the session is removed from the session manager to prevent stale session state).
 
 Additionally, after a request was finished, the session (only if existing) is sent to a memcached node for backup.
 
