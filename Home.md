@@ -1,7 +1,7 @@
 A [tomcat](http://tomcat.apache.org/) high-availability solution that additionally stores sessions in a [memcached](http://memcached.org/) compatible key-value store for session failover, while reading them from local memory for optimal performance (for sticky sessions). For non-sticky sessions the memcached compatible backend is used as session store (keeping a copy of the session in a secondary memcached node). "memcached compatible" here refers to the memcached protocol, therefore the backend can be any (if you like persistent) solution "speaking" memcached (e.g. [memcachedb](http://memcachedb.org/), [membase](http://membase.org/) etc.).
 
 ## Features
-  * Supports Tomcat 6, Tomcat 7 and Tomcat 8
+  * Supports Tomcat 6, 7, 8, 9
   * Handles sticky or non-sticky sessions
   * No Single Point of Failure
   * Handles tomcat failover
