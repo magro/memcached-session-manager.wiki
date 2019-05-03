@@ -53,7 +53,7 @@ If you're using couchbase, you need additionally these jars:
 [httpcore-nio-4.3.jar](http://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore-nio/4.3/httpcore-nio-4.3.jar),
 [netty-3.5.5.Final.jar](http://repo1.maven.org/maven2/io/netty/netty/3.5.5.Final/netty-3.5.5.Final.jar).
 
-If you're using Redis, you need the [jedis-2.9.0.jar](https://mvnrepository.com/artifact/redis.clients/jedis/2.9.0).
+If you're using Redis, you need the [jedis-3.0.0.jar](https://mvnrepository.com/artifact/redis.clients/jedis/3.0.0).
 
 Please download the appropriate jars and put them in `$CATALINA_HOME/lib/`.
 
