@@ -41,17 +41,17 @@ There are several session serialization strategies available, as they are descri
 The configuration of tomcat requires two things: you need to drop some jars in your `$CATALINA_HOME/lib/` and `WEB-INF/lib/` directories and you have to configure the memcached session manager in the related `<Context>` element (e.g. in `META-INF/context.xml` inside the application files).
 
 ## Add memcached-session-manager jars to tomcat
-Independent of the chosen serialization strategy you always need the [memcached-session-manager-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager/) and either [memcached-session-manager-tc6-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc6/) for tomcat6, [memcached-session-manager-tc7-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc7/) for tomcat7 (attention: tomcat 7.0.23+), [memcached-session-manager-tc8-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc8/) for tomcat8 or [memcached-session-manager-tc9-${version}.jar](http://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc9/) for tomcat9.
+Independent of the chosen serialization strategy you always need the [memcached-session-manager-${version}.jar](https://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager/) and either [memcached-session-manager-tc6-${version}.jar](https://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc6/) for tomcat6, [memcached-session-manager-tc7-${version}.jar](https://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc7/) for tomcat7 (attention: tomcat 7.0.23+), [memcached-session-manager-tc8-${version}.jar](https://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc8/) for tomcat8 or [memcached-session-manager-tc9-${version}.jar](https://repo1.maven.org/maven2/de/javakaffee/msm/memcached-session-manager-tc9/) for tomcat9.
 
-If you're using memcached, you also need the [spymemcached-${version}.jar](http://repo1.maven.org/maven2/net/spy/spymemcached/). Tested up to v2.12.3.
+If you're using memcached, you also need the [spymemcached-${version}.jar](https://repo1.maven.org/maven2/net/spy/spymemcached/). Tested up to v2.12.3.
 
 If you're using couchbase, you need additionally these jars:
-[couchbase-client-1.4.0.jar](http://central.maven.org/maven2/com/couchbase/client/couchbase-client/1.4.0/couchbase-client-1.4.0.jar)
-[jettison-1.3.jar](http://repo1.maven.org/maven2/org/codehaus/jettison/jettison/1.3/jettison-1.3.jar),
-[commons-codec-1.5.jar](http://repo1.maven.org/maven2/commons-codec/commons-codec/1.5/commons-codec-1.5.jar),
-[httpcore-4.3.jar](http://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore/4.3/httpcore-4.3.jar),
-[httpcore-nio-4.3.jar](http://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore-nio/4.3/httpcore-nio-4.3.jar),
-[netty-3.5.5.Final.jar](http://repo1.maven.org/maven2/io/netty/netty/3.5.5.Final/netty-3.5.5.Final.jar).
+[couchbase-client-1.4.0.jar](https://central.maven.org/maven2/com/couchbase/client/couchbase-client/1.4.0/couchbase-client-1.4.0.jar)
+[jettison-1.3.jar](https://repo1.maven.org/maven2/org/codehaus/jettison/jettison/1.3/jettison-1.3.jar),
+[commons-codec-1.5.jar](https://repo1.maven.org/maven2/commons-codec/commons-codec/1.5/commons-codec-1.5.jar),
+[httpcore-4.3.jar](https://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore/4.3/httpcore-4.3.jar),
+[httpcore-nio-4.3.jar](https://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore-nio/4.3/httpcore-nio-4.3.jar),
+[netty-3.5.5.Final.jar](https://repo1.maven.org/maven2/io/netty/netty/3.5.5.Final/netty-3.5.5.Final.jar).
 
 If you're using Redis, you need the [jedis-3.0.0.jar](https://mvnrepository.com/artifact/redis.clients/jedis/3.0.0).
 
@@ -75,13 +75,13 @@ As msm is available in maven central (under groupId `de.javakaffee.msm`) you can
 For javolution the artifactId is `msm-javolution-serializer`, for xstream `msm-xstream-serializer` and for flexjson it's `msm-flexjson-serializer`.
 
 If you're not using a dependency management based on maven repositories these are the jars you need for the different serializers:
-  * kryo-serializer: [msm-kryo-serializer](http://repo1.maven.org/maven2/de/javakaffee/msm/msm-kryo-serializer/), [kryo-serializers-0.34+](http://repo1.maven.org/maven2/de/javakaffee/kryo-serializers/), [kryo-3.x](http://repo1.maven.org/maven2/com/esotericsoftware/kryo/), [minlog](http://repo1.maven.org/maven2/com/esotericsoftware/minlog/), [reflectasm](http://repo1.maven.org/maven2/com/esotericsoftware/reflectasm/), [asm-5.x](http://repo1.maven.org/maven2/org/ow2/asm/asm/), [objenesis-2.x](http://repo1.maven.org/maven2/org/objenesis/objenesis/)
-  * javolution-serializer: [msm-javolution-serializer](http://repo1.maven.org/maven2/de/javakaffee/msm/msm-javolution-serializer/), [javolution-5.4.3.1](http://memcached-session-manager.googlecode.com/svn/maven/javolution/javolution/5.4.3.1/)
-  * xstream-serializer: [msm-xstream-serializer](http://repo1.maven.org/maven2/de/javakaffee/msm/msm-xstream-serializer/), [xstream](http://repo1.maven.org/maven2/com/thoughtworks/xstream/xstream/), [xmlpull](http://repo1.maven.org/maven2/xmlpull/xmlpull/), [xpp3\_min](http://repo1.maven.org/maven2/xpp3/xpp3_min/)
-  * flexjson-serializer: [msm-flexjson-serializer](http://repo1.maven.org/maven2/de/javakaffee/msm/msm-flexjson-serializer/), [flexjson](http://repo1.maven.org/maven2/net/sf/flexjson/flexjson/)
+  * kryo-serializer: [msm-kryo-serializer](https://repo1.maven.org/maven2/de/javakaffee/msm/msm-kryo-serializer/), [kryo-serializers-0.34+](https://repo1.maven.org/maven2/de/javakaffee/kryo-serializers/), [kryo-3.x](https://repo1.maven.org/maven2/com/esotericsoftware/kryo/), [minlog](https://repo1.maven.org/maven2/com/esotericsoftware/minlog/), [reflectasm](https://repo1.maven.org/maven2/com/esotericsoftware/reflectasm/), [asm-5.x](https://repo1.maven.org/maven2/org/ow2/asm/asm/), [objenesis-2.x](https://repo1.maven.org/maven2/org/objenesis/objenesis/)
+  * javolution-serializer: [msm-javolution-serializer](https://repo1.maven.org/maven2/de/javakaffee/msm/msm-javolution-serializer/), [javolution-5.4.3.1](https://memcached-session-manager.googlecode.com/svn/maven/javolution/javolution/5.4.3.1/)
+  * xstream-serializer: [msm-xstream-serializer](https://repo1.maven.org/maven2/de/javakaffee/msm/msm-xstream-serializer/), [xstream](https://repo1.maven.org/maven2/com/thoughtworks/xstream/xstream/), [xmlpull](https://repo1.maven.org/maven2/xmlpull/xmlpull/), [xpp3\_min](https://repo1.maven.org/maven2/xpp3/xpp3_min/)
+  * flexjson-serializer: [msm-flexjson-serializer](https://repo1.maven.org/maven2/de/javakaffee/msm/msm-flexjson-serializer/), [flexjson](https://repo1.maven.org/maven2/net/sf/flexjson/flexjson/)
 
 ## Configure memcached-session-manager as  `<Context>` Manager
-Update the `<Context>` element (in `META-INF/context.xml` or what else you choose for context definition, please check the related [tomcat documentation](http://tomcat.apache.org/tomcat-7.0-doc/config/context.html#Defining_a_context) for this) so that it contains the `Manager` configuration for the memcached-session-manager, like in the examples below.
+Update the `<Context>` element (in `META-INF/context.xml` or what else you choose for context definition, please check the related [tomcat documentation](https://tomcat.apache.org/tomcat-7.0-doc/config/context.html#Defining_a_context) for this) so that it contains the `Manager` configuration for the memcached-session-manager, like in the examples below.
 
 The following examples show configurations for sticky sessions and non-sticky sessions with memcached servers and for non-sticky sessions with membase. The examples with memcached servers assume that there are two memcacheds running, one on host1 and another one on host2. All sample configurations assume that you want to use kryo based serialization.
 
@@ -181,7 +181,7 @@ _className_ (required)
 > The configuration attributes `memcachedNodes` and `failoverNode` are not used to create a memcached client, so serialized session data will **not** be sent to memcached - and therefore no running memcacheds are required.
 
 _memcachedNodes_ (required)
-> This attribute must contain all memcached nodes you have running, or the membase bucket uri(s). It should be the same for all tomcats.<br />memcached nodes: Each memcached node is defined as `<id>:<host>:<port>`. Several definitions are separated by space or comma (e.g. `memcachedNodes="n1:app01:11211,n2:app02:11211"`). For a single node the `<id>` is optional so that it's allowed to set only `<host>:<port>` (e.g. `memcachedNodes="localhost:11211"`). Then the sessionId will be left unchanged (no node id appended). This option is useful for the usage with e.g. membase+moxi, where each tomcat knows only a single "memcached" node (moxi actually).<br /> membase bucket uris (since 1.6.0): For usage with membase it's possible to specify one or more membase bucket uris, e.g. `http://host1:8091/pools,http://host2:8091/pools`. Bucket name and password are specified via the attributes `username` and `password` (see below). Connecting to membase buckets requires the binary memcached protocol. Also remember to have the [jettison.jar](http://repo1.maven.org/maven2/org/codehaus/jettison/jettison/1.3.2/jettison-1.3.2.jar) and [netty.jar](http://repo1.maven.org/maven2/org/jboss/netty/netty/3.2.5.Final/netty-3.2.5.Final.jar) available in `CATALINA_HOME/lib/`.<br /> Redis uris (since 2.0.0): For usage with Redis you should use a "Redis URI" in the form `redis://example.com` or `redis://example.com:port`, or `rediss://example.com` or `rediss://example.com:port` if you want to use SSL to connect to Redis.
+> This attribute must contain all memcached nodes you have running, or the membase bucket uri(s). It should be the same for all tomcats.<br />memcached nodes: Each memcached node is defined as `<id>:<host>:<port>`. Several definitions are separated by space or comma (e.g. `memcachedNodes="n1:app01:11211,n2:app02:11211"`). For a single node the `<id>` is optional so that it's allowed to set only `<host>:<port>` (e.g. `memcachedNodes="localhost:11211"`). Then the sessionId will be left unchanged (no node id appended). This option is useful for the usage with e.g. membase+moxi, where each tomcat knows only a single "memcached" node (moxi actually).<br /> membase bucket uris (since 1.6.0): For usage with membase it's possible to specify one or more membase bucket uris, e.g. `http://host1:8091/pools,http://host2:8091/pools`. Bucket name and password are specified via the attributes `username` and `password` (see below). Connecting to membase buckets requires the binary memcached protocol. Also remember to have the [jettison.jar](https://repo1.maven.org/maven2/org/codehaus/jettison/jettison/1.3.2/jettison-1.3.2.jar) and [netty.jar](https://repo1.maven.org/maven2/org/jboss/netty/netty/3.2.5.Final/netty-3.2.5.Final.jar) available in `CATALINA_HOME/lib/`.<br /> Redis uris (since 2.0.0): For usage with Redis you should use a "Redis URI" in the form `redis://example.com` or `redis://example.com:port`, or `rediss://example.com` or `rediss://example.com:port` if you want to use SSL to connect to Redis.
 
 _failoverNodes_ (optional, must not be used for non-sticky sessions)
 > This attribute must contain the ids of the memcached nodes that must only be used for session backup when none of the other memcached nodes are available. Therefore, you should list those memcached nodes, that are running on the same machine as this tomcat.  E.g. if you have tomcat1 and memcached1 (n1) running on host1, and tomcat2 and memcached2 (n2) on host2, then you set n1 as failover node for tomcat1, so that tomcat1 does only store sessions in memcached1 if memcached2 is not available (for tomcat2 failoverNodes would be set to n2). With this setting host1 could completely crash and sessions from tomcat1 would still be available.
@@ -207,10 +207,10 @@ _lockingMode_ (since 1.4.0, optional, for non-sticky sessions only, default _non
   * `none`: sessions are never locked
   * `all`: the session is locked when requested by the app until the end of the request
   * `auto`: readonly requests are detected, for them the session is not locked. For requests that are not classified as "readonly" the session is locked
-  * `uriPattern:<regexp>`: the provided [regular expression pattern](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) is compared with the `requestURI` + "?" + `queryString` and the session is locked if they match.
+  * `uriPattern:<regexp>`: the provided [regular expression pattern](https://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) is compared with the `requestURI` + "?" + `queryString` and the session is locked if they match.
 
 _requestUriIgnorePattern_ (optional)
-> This attribute contains a regular expression for request URIs, that shall not trigger a session backup. If static resources like css, javascript, images etc. are delivered by the same tomcat and the same web application context these requests will also pass the memcached-session-manager. However, as these requests should not change anything in a http session, they should also not trigger a session backup. So you should check if any static resources are delivered by tomcat and in this case you should exclude them by using this attribute. The `requestUriIgnorePattern` must follow the java regex [Pattern](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html).
+> This attribute contains a regular expression for request URIs, that shall not trigger a session backup. If static resources like css, javascript, images etc. are delivered by the same tomcat and the same web application context these requests will also pass the memcached-session-manager. However, as these requests should not change anything in a http session, they should also not trigger a session backup. So you should check if any static resources are delivered by tomcat and in this case you should exclude them by using this attribute. The `requestUriIgnorePattern` must follow the java regex [Pattern](https://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html).
 
 _sessionBackupAsync_ (optional, default _true_)
 > Specifies if the session shall be stored asynchronously in memcached. If this is _true_, the _backupThreadCount_ setting is evaluated. If this is _false_, the timeout set via _sessionBackupTimeout_ is evaluated.
@@ -227,7 +227,7 @@ _operationTimeout_ (since 1.6.0, optional, default _1000_)
 _storageKeyPrefix_ (since 1.8.0, optional, default _webappVersion_)
 > Allows to configure a prefix that's added to the session id when a session is stored in memcached. This is useful if there are multiple webapps sharing the same session id, e.g. because contexts are configured with `sessionCookiePath="/"` (tomcat 7, or `emptySessionPath="true"` in tomcat 6)
 
-> When tomcats [parallel deployment](http://tomcat.apache.org/tomcat-7.0-doc/config/context.html#Parallel_deployment) is used there are also multiple webapps sharing the same session id. This is supported by default, because the default value (if `storageKeyPrefix` is not set explicitely) is `webappVersion`, so that the webapp version is used as prefix for the session id / key in memcached.
+> When tomcats [parallel deployment](https://tomcat.apache.org/tomcat-7.0-doc/config/context.html#Parallel_deployment) is used there are also multiple webapps sharing the same session id. This is supported by default, because the default value (if `storageKeyPrefix` is not set explicitely) is `webappVersion`, so that the webapp version is used as prefix for the session id / key in memcached.
 
 > The `storageKeyPrefix` attribute supports both a static prefix (`static:somePrefix`) and dynamic values (`host`, `context`, `webappVersion`), multiple values can be specified seperated by comma.
 
@@ -263,16 +263,16 @@ _customConverter_ (since 1.2, optional)
 
 > Available converter implementations:<br />
   * Kryo (converters provided by msm-kryo-serializer jar)
-    * `de.javakaffee.web.msm.serializer.kryo.JodaDateTimeRegistration`: A more efficient serialization of Joda's [DateTime](http://joda-time.sourceforge.net/api-release/index.html?org/joda/time/DateTime.html) with kryo.
+    * `de.javakaffee.web.msm.serializer.kryo.JodaDateTimeRegistration`: A more efficient serialization of Joda's [DateTime](https://joda-time.sourceforge.net/api-release/index.html?org/joda/time/DateTime.html) with kryo.
     * `de.javakaffee.web.msm.serializer.kryo.CGLibProxySerializerFactory`: serializes/deserializes CGLIB proxies.
     * `de.javakaffee.web.msm.serializer.kryo.HibernateCollectionsSerializerFactory`: serializes/deserializes hibernate persistent collections (required if you store collections loaded by hibernate in your session).
     * `de.javakaffee.web.msm.serializer.kryo.WicketSerializerFactory`: required if you're running a wicket web application.
-    * `de.javakaffee.web.msm.serializer.kryo.FacesLRUMapRegistration`: Needed if kryo serialization shall be used in combination with JSF2/Mojarra (see also [issue #97](http://code.google.com/p/memcached-session-manager/issues/detail?id=97)).
-    * `de.javakaffee.web.msm.serializer.kryo.GrailsFlashScopeRegistration`: Support for grails flash scope (see also [issue #107](http://code.google.com/p/memcached-session-manager/issues/detail?id=107)).
-    * `de.javakaffee.web.msm.serializer.kryo.SpringSecurityUserRegistration`: Support for Spring Security User class (see also [issue #145](http://code.google.com/p/memcached-session-manager/issues/detail?id=145)).
+    * `de.javakaffee.web.msm.serializer.kryo.FacesLRUMapRegistration`: Needed if kryo serialization shall be used in combination with JSF2/Mojarra (see also [issue #97](https://code.google.com/p/memcached-session-manager/issues/detail?id=97)).
+    * `de.javakaffee.web.msm.serializer.kryo.GrailsFlashScopeRegistration`: Support for grails flash scope (see also [issue #107](https://code.google.com/p/memcached-session-manager/issues/detail?id=107)).
+    * `de.javakaffee.web.msm.serializer.kryo.SpringSecurityUserRegistration`: Support for Spring Security User class (see also [issue #145](https://code.google.com/p/memcached-session-manager/issues/detail?id=145)).
   * Javolution (converters provided by msm-javolution-serializer jar)
-    * `de.javakaffee.web.msm.serializer.javolution.JodaDateTimeFormat`: A more efficient serialization of Joda's [DateTime](http://joda-time.sourceforge.net/api-release/index.html?org/joda/time/DateTime.html), see also [issue #32](http://code.google.com/p/memcached-session-manager/issues/detail?id=32).
-    * `de.javakaffee.web.msm.serializer.javolution.CGLibProxyFormat` : serializes/deserializes CGLIB proxies, see also [issue #59](http://code.google.com/p/memcached-session-manager/issues/detail?id=59).
+    * `de.javakaffee.web.msm.serializer.javolution.JodaDateTimeFormat`: A more efficient serialization of Joda's [DateTime](https://joda-time.sourceforge.net/api-release/index.html?org/joda/time/DateTime.html), see also [issue #32](https://code.google.com/p/memcached-session-manager/issues/detail?id=32).
+    * `de.javakaffee.web.msm.serializer.javolution.CGLibProxyFormat` : serializes/deserializes CGLIB proxies, see also [issue #59](https://code.google.com/p/memcached-session-manager/issues/detail?id=59).
     * `de.javakaffee.web.msm.serializer.javolution.HibernateCollectionsXMLFormat`: serializes/deserializes hibernate persistent collections (required if you store collections loaded by hibernate in your session).
 
 _enableStatistics_ (since 1.2, optional, default _true_)
@@ -312,7 +312,7 @@ de.javakaffee.web.msm.level=FINE
 
 to `$CATALINA_HOME/conf/logging.properties`.
 
-As the memcached-session-manager uses [spymemcached](http://code.google.com/p/spymemcached/) also the [logging hints of spymemcached](http://code.google.com/p/spymemcached/wiki/Logging) might be interesting to you.
+As the memcached-session-manager uses [spymemcached](https://code.google.com/p/spymemcached/) also the [logging hints of spymemcached](https://code.google.com/p/spymemcached/wiki/Logging) might be interesting to you.
 A short summary how you can make spymemcached more silent:
   1. Add the following to `$CATALINA_HOME/bin/catalina.sh`:
 ```
@@ -326,4 +326,4 @@ net.spy.memcached.level = WARNING
 #net.spy.memcached.MemcachedConnection.level = WARNING
 ```
 
-More info about logging in tomcat can be found in the [tomcat logging documentation](http://tomcat.apache.org/tomcat-7.0-doc/logging.html).
+More info about logging in tomcat can be found in the [tomcat logging documentation](https://tomcat.apache.org/tomcat-7.0-doc/logging.html).
